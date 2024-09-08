@@ -6,7 +6,7 @@
 ```sh
 git clone https://github.com/REditorSupport/vscode-R.git
 cd vscode-R
-yarn install # install required packages for vscode-R
+npm install # install required packages for vscode-R
 code . # run VS Code
 ```
 
