@@ -1,4 +1,4 @@
-R session watcher enables the communication between vscode-R and a live R
+``R session watcher enables the communication between vscode-R and a live R
 session to support the following features:
 
 - Watch any R session
