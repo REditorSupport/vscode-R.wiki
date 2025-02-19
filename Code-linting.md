@@ -10,7 +10,9 @@ To disable diagnostics, you might add the following to the VS Code settings:
 
 However, you will not be notified if syntax errors in the code are detected.
 
-To customize the linting behavior, edit the global lintr config file at `~/.lintr`, or project-specific lintr config file at `${workspaceFolder}/.lintr`.
+## Customize
+
+The [default](https://lintr.r-lib.org/articles/lintr.html#defaults) linting behaviour is based on the `tidyverse` style guide, which you may not find to your liking. To customize, you should create/edit the global lintr config file at `~/.lintr`. Alternatively, you can also create/edit a project-specific lintr config file at `${workspaceFolder}/.lintr`. Some example of customized lintr files are provided below.
 
 - Visit [Individual linters](https://lintr.r-lib.org/reference/index.html#individual-linters) for a complete list of supported linters.
 - Visit the [Configuring linters](https://lintr.r-lib.org/articles/lintr.html#configuring-linters) for a complete guide to customizing lintr config regarding the list of linters and file or line exclusions.
