@@ -12,15 +12,18 @@ However, you will not be notified if syntax errors in the code are detected.
 
 To customize the linting behavior, edit the global lintr config file at `~/.lintr`, or project-specific lintr config file at `${workspaceFolder}/.lintr`.
 
-The following are some examples:
+- Visit [Individual linters](https://lintr.r-lib.org/reference/index.html#individual-linters) for a complete list of supported linters.
+- Visit the [Configuring linters](https://lintr.r-lib.org/articles/lintr.html#configuring-linters) for a complete guide to customizing lintr config regarding the list of linters and file or line exclusions.
 
-* Only detect syntax errors:
+### Examples
+
+#### Only detect syntax errors:
 
 ```
 linters: list()
 ```
 
-* Deviate from [default linters](https://lintr.r-lib.org/reference/default_linters.html):
+#### Deviate from [default linters](https://lintr.r-lib.org/reference/default_linters.html):
 
 Adjust the number of characters in each line for `line_length_linter` and disable `commented_code_linter`.
 
@@ -31,7 +34,24 @@ linters: linters_with_defaults(
   )
 ```
 
-* Only use specified linters:
+A more aggressive example, turning off the `<-` assignment linter (i.e., `=` is fine) among other things. Background [here](https://github.com/REditorSupport/vscode-R/issues/1400).
+
+```
+linters: linters_with_defaults(
+   line_length_linter    = NULL, # note: vscode-R default is 120
+   cyclocomp_linter      = NULL, # same as vscode-R
+   object_name_linter    = NULL, # same as vscode-R
+   object_usage_linter   = NULL, # same as vscode-R
+   commented_code_linter = NULL,
+   assignment_linter     = NULL,
+   single_quotes_linter  = NULL,
+   semicolon_linter      = NULL,
+   seq_linter            = NULL,
+   indentation_linter 	 = NULL
+)
+```
+
+#### Only use specified linters:
 
 ```
 linters: list(
@@ -41,7 +61,3 @@ linters: list(
   missing_package_linter(),
   namespace_linter())
 ```
-
-Visit [Individual linters](https://lintr.r-lib.org/reference/index.html#individual-linters) for a complete list of supported linters.
-
-Visit the [Configuring linters](https://lintr.r-lib.org/articles/lintr.html#configuring-linters) for a complete guide to customizing lintr config regarding the list of linters and file or line exclusions.
