@@ -57,12 +57,17 @@ pip install -U radian
 
 You may run `which radian` to see where your `radian` executable is located
 (typically, `/usr/local/bin/radian`).
+You will need to also set up `R_HOME` to the value reported by running `R RHOME` and `R_BIN` to the location reported by running `which R`.
 
 Then the following VS Code settings should be updated to properly use radian as
 the default terminal.
 
 ```json
 {
+   "terminal.integrated.env.osx": {
+      "R_HOME": "/Library/Frameworks/R.framework/Resources",
+      "R_BIN": "/usr/local/bin/R"
+    },
   "r.bracketedPaste": true,
   "r.rterm.mac": "/usr/local/bin/radian"
 }
