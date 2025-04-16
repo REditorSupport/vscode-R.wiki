@@ -1,1 +1,1 @@
-AI web browser 
+https://github.com/REditorSupport/vscode-R.wiki.git
