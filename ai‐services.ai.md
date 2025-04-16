@@ -1,1 +1,1 @@
-AI services and AI bots web pages and designs for global assistance 
+AI services 
