@@ -1,1 +1,1 @@
-https://github.com/REditorSupport/vscode-R.wiki.git
+AI services 
