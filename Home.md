@@ -7,8 +7,6 @@ Visit the links on the right for more information.
 
 ## Features
 
-- Extended syntax highlighting for R, R Markdown, and R Documentation.
-
 - Snippets for R and R Markdown.
 
 - [R Language Service](https://github.com/REditorSupport/vscode-R/wiki/R-Language-Service):
