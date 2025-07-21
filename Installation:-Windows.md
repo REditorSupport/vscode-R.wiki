@@ -94,6 +94,13 @@ the default terminal. Put the path to `radian.exe` in `r.rterm.windows` with all
 }
 ```
 
+There is currently an issue with radian, so that it does not respect the "r.bracketedPaste". To fix this, simply add the following to your `.Rprofile`:
+
+```r
+options(radian.auto_match = FALSE)
+options(radian.auto_indentation = FALSE)
+```
+
 ## VSCode-R-Debugger
 
 [VSCode-R-Debugger](https://marketplace.visualstudio.com/items?itemName=RDebugger.r-debugger)
