@@ -128,6 +128,20 @@ enables the plot viewer based on httpgd in VS Code.
 
 2. Enable `r.plot.useHttpgd` in VS Code settings.
 
+3. Add the following code to your `.Rprofile`:
+
+   ```r
+   if (interactive() && Sys.getenv("TERM_PROGRAM") == "vscode") {
+     if ("httpgd" %in% .packages(all.available = TRUE)) {
+       options(vsc.rstudioapi = TRUE)
+       options(vsc.use_httpgd = TRUE)
+       options(vsc.plot = FALSE)
+       options(device = function(...) {
+         httpgd::hgd(silent = FALSE)
+       })
+     }
+   }
+   ```
 ## Troubleshooting WSL
 
 The connection between VSCode and R may fail if an R session is started on
