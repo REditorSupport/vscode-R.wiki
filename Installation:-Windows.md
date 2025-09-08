@@ -99,7 +99,9 @@ There is currently an issue with radian, so that it does not respect the "r.brac
 ```r
 options(radian.auto_match = FALSE)
 options(radian.auto_indentation = FALSE)
+options(radian.complete_while_typing = FALSE)
 ```
+`radian.complete_while_typing` should also be set to `FALSE` when sending a long function; otherwise, the code may hang for a few seconds at random points before continuing.
 
 ## VSCode-R-Debugger
 
