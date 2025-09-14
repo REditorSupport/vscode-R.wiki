@@ -2,9 +2,9 @@
 
 Since `renv` uses a private library per project, vscode-R will not work if required packages (e.g. `languageserver` and `jsonlite`) are not installed into the project library. There are two general workarounds to this problem.
 
-### Option 1: Declare explicit VS Code dependencies
+### Option 1: Declare explicit vscode-R dependencies
 
-Within each of your `renv` enabled projects, consider adding a simple `scaffolding.R` (or whatever you want to call it) file that explicitly declares your VS Code dependencies. In most cases, all you would need is:
+Within each of your `renv` enabled projects, consider adding a simple `scaffolding.R` (or whatever you want to call it) file that explicitly declares your vscode-R dependencies. In most cases, all you would need is:
 
 ```r
 library(languageserver)
