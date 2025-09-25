@@ -1,9 +1,30 @@
+To learn how to edit your keybindings, see [Keyboard shortcuts for Visual Studio Code](https://code.visualstudio.com/docs/configure/keybindings).
+
+The easiest way to edit your keybindings is to open the Keyboard Shortcuts editor with `ctrl+k ctrl+s` (or `⌘K ⌘S` on macOS) and then click the icon in the top right corner to open and edit the `keybindings.json` file directly.
+
 ## Suggested keyboard shortcuts
 
-Add to `keybindings.json`:
+If you have used RStudio, you may want to add some of these keyboard shortcuts to your
+`keybindings.json` file to make your experience more similar.
 
 ```json
 [
+      // Restart R terminal
+  {
+   "key": "ctrl+shift+f10",
+   "command": "runCommands",
+   "args": {
+       "commands": [
+           {
+               "command": "workbench.action.terminal.kill",
+               "when": "editorTextFocus && editorLangId == 'r' || editorTextFocus && editorLangId == 'rmd'"
+           },
+           {
+               "command": "r.createRTerm"
+           }
+       ]
+   }
+  },
   {
     "key": "alt+-",
     "command": "type",
