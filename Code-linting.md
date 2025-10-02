@@ -36,6 +36,8 @@ linters: linters_with_defaults(
   )
 ```
 
+(Note: the leading space in front of the final parenthesis is deliberate, since it is required for the DCF format.)
+
 A more aggressive example, turning off the `<-` assignment linter (i.e., `=` is fine) among other things. Background [here](https://github.com/REditorSupport/vscode-R/issues/1400).
 
 ```
@@ -46,11 +48,11 @@ linters: linters_with_defaults(
    object_usage_linter   = NULL, # same as vscode-R
    commented_code_linter = NULL,
    assignment_linter     = NULL,
-   single_quotes_linter  = NULL,
+   quotes_linter         = NULL,
    semicolon_linter      = NULL,
    seq_linter            = NULL,
-   indentation_linter 	 = NULL
-)
+   indentation_linter    = NULL
+  )
 ```
 
 #### Only use specified linters:
