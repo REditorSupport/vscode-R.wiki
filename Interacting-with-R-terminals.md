@@ -70,3 +70,27 @@ if (interactive() && Sys.getenv("RSTUDIO") == "") {
 
 Then starting an R terminal anywhere will request the session watcher to attach
 the R session.
+
+## Control console print width and text wrapping
+
+On some systems, users may notice that the full width of the R console is not being used. In the example below, we see that both the `LETTERS` vector and the columns of our dummy data frame are being hard wrapped at 80 characters, resulting in unnecessary overflow of rows instead of utilizing the available horizontal space.
+
+<img width="1247" height="419" alt="Screenshot 2025-10-03 at 2 27 10 PM" src="https://github.com/user-attachments/assets/86e6d8c4-aa2d-4cac-be5b-524c5bfdfc3c" />
+
+The culprit in such cases is most likely a hard-coded `width` option in your system-wide `.Rprofile`. You can check by running
+
+```r
+getOption("width")
+```
+
+Changing this width/wrapping constraint is a simple matter of overriding the default `width` option. You can provide a hard-coded value like, say, `160`. Or, you can try invoking the `"COLUMNS"` system environment variable (caveat: this may not be available on your system). Either way, you will probably want to set the sister `setWidthOnResize` option to TRUE at the same time, so that the prompt width dynamically adjusts along with your VS Code terminal (e.g., if you resize the window).
+
+```r
+options(width=160)                     # set hard-coded value
+# options(width=Sys.getenv("COLUMNS")) # set on available columns (may not work on every system)
+options(setWidthOnResize=TRUE)         # automatically reset the width if the terminal window is changed
+```
+<img width="1247" height="429" alt="Screenshot 2025-10-03 at 2 27 56 PM" src="https://github.com/user-attachments/assets/62e5a476-0485-442b-a6ab-e816c3f576f8" />
+
+
+Here we have (temporarily) set the width options directly in our live R session. But you may wish to add them to your `.Rprofile` for a persistent change across sessions.
