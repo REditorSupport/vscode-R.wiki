@@ -94,7 +94,12 @@ the default terminal. Put the path to `radian.exe` in `r.rterm.windows` with all
 }
 ```
 
-There is currently an issue with radian, so that it does not respect the "r.bracketedPaste". To fix this, simply add the following to your `.Rprofile`:
+There is currently an issue with radian, so that it does not respect the "r.bracketedPaste". To fix this, type into an R terminal
+```r
+file.edit(file.path("~", ".Rprofile"))
+```
+which will open your `.Rprofile`.
+simply add the following:
 
 ```r
 options(radian.auto_match = FALSE)
