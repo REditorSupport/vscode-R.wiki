@@ -40,7 +40,7 @@ The R language server contributes the following features.
   - [Autocompletion while typing](#autocompletion)
   - [Function signature preview while typing](#signature-preview)
   - [Extended documentation on hover](#hover)
-  - [Diagnose potential errors and unreliable code](#diagnostics)
+  - [Diagnose potential errors and unreliable code with `lintr`](#diagnostics)
   - [Format with `styler` for clean and consistent code](#formatting)
   - [Symbol renaming, powered up](#rename-symbol)
 - [Document organization](#document-organization)
@@ -96,11 +96,16 @@ A larger preview of the documentation is shown when users mouse over R symbols:
 
 ### Diagnostics
 
+The language server provides code diagnostics through the
+[lintr](https://lintr.r-lib.org/) package in R. See
+[here](https://github.com/REditorSupport/vscode-R/wiki/Code-linting)
+for configuration.
+
 ![Diagnostics](https://user-images.githubusercontent.com/4662568/71432971-704c4880-2717-11ea-9ceb-fc35a091d839.png)
 
 ### Formatting
 
-The language server provides code formatting through the through the
+The language server provides code formatting through the
 [`styler`](https://github.com/r-lib/styler) package in R. See
 [here](https://github.com/REditorSupport/languageserver#customizing-formatting-style)
 for configuration.
