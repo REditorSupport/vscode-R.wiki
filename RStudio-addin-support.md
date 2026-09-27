@@ -26,29 +26,32 @@ There are two main ways to launch an addin:
 
 ## Enabling RStudio Addin Support
 
-To enable RStudio addin support set the following options in your `~/.Rprofile`:
-
-```r
-options(vsc.rstudioapi = TRUE)
-```
-
-Place the option above any call to `source()` that refers to `init.R` in the
-`.Rprofile`. Unless using self-managed R sessions, `init.R` should be called
-automatically by the extension.
+RStudio API emulation is enabled by default when the session watcher is active.
+It can be controlled with the `r.session.emulateRStudioAPI` VS Code setting. No
+`.Rprofile` entry is needed.
 
 ## Installing addins
 
-Unlike RStudio the VSCode addin registry is regenrated every time a new R
+Unlike RStudio the VSCode addin registry is regenerated every time a new R
 session is attached, not when a new package is installed. You can use the
-`.vsc.attach()` to re-attach an active R session, or
 `rstudioapi::restartSession()` to restart the R session and repopulate installed
-addins.
+addins. For a self-managed session, you can also reconnect using the command
+copied by **R: Attach External R Session (Copy command)**.
 
 ## Shiny Gadgets
 
 Addins that launch Shiny gadgets and call supported functions can work, although
-for best results, consider setting: `options(vsc.viewer = "Beside")` to have the
-gadget open up alongside the active text editor.
+for best results, consider setting the `viewer` property of
+`r.session.viewers.viewColumn` to `"Beside"` to have the gadget open alongside
+the active text editor:
+
+```json
+{
+  "r.session.viewers.viewColumn": {
+    "viewer": "Beside"
+  }
+}
+```
 
 ## Known compatible packages
 
@@ -103,6 +106,8 @@ VSCode:
 - `getActiveProject`
 - `restartSession`
 - `viewer`
+- `showPrompt`
+- `askForPassword`
 
 ## Unimplemented functions
 

@@ -24,12 +24,15 @@ unified development environment to work with multiple programming languages such
 as R, Python, C++, etc., as well as those who need to work with remote servers,
 containers, self-managed R sessions or multiple R sessions at the same time.
 
-To enjoy the full R development experience, we recommend that you install all of
-the following packages:
+vscode-R 3.0.0 requires VS Code 1.110 or later. To enjoy the full R development
+experience, install the extension and language server, then choose any optional
+tools you need:
 
-- [vscode-R](https://marketplace.visualstudio.com/items?itemName=Ikuyadeu.r):
+- [vscode-R](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r):
   Provides R language service, R Markdown, and interactivity between VS Code and
-  R terminal.
+  R terminals. When first creating a managed R terminal, accept the prompt to
+  install the bundled `sess` R package; it does not need to be installed
+  manually.
 
 - [languageserver](https://github.com/REditorSupport/languageserver): An R
   package that implements the Language Server Protocol for R to provide a wide
@@ -37,17 +40,18 @@ the following packages:
   signature, documentation, symbol highlight, document outline, code formatting,
   symbol hover, diagnostics, go to definition, find references, etc.
 
-- [radian](https://github.com/randy3k/radian): A modern R console that corrects
-  many limitations of the official R terminal and supports many features such as
-  syntax highlighting and auto-completion.
+- [arf](https://github.com/eitsupi/arf) (optional): An alternative R console.
+  See its repository for installation and configuration.
 
 - [VSCode-R-Debugger](https://github.com/ManuelHentschel/VSCode-R-Debugger): A
   VS Code extension to support R debugging capabilities.
 
-- [`httpgd`](https://github.com/nx10/httpgd): An R package to provide a graphics
-  device that asynchronously serves SVG graphics via HTTP and WebSockets.
-  vscode-R uses `httpgd` to provide an interactive
+- [`jgd`](https://github.com/REditorSupport/jgd) or
+  [`httpgd`](https://github.com/nx10/httpgd) (optional): Interactive graphics
+  devices used by the
   [plot viewer](https://github.com/REditorSupport/vscode-R/wiki/Plot-viewer).
+  The default `r.plot.backend` value, `auto`, tries JGD first, then httpgd, then
+  the standard viewer.
 
 - [rmarkdown](https://rmarkdown.rstudio.com): An R package and format for
   creating reproducible and narrative-driven data analyses. vscode-R provides

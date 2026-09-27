@@ -4,6 +4,7 @@ R Markdown document creation is supported with the following features:
 - Chunk navigation commands (Select current chunk, go to previous/next chunks,
   etc.)
 - Chunk execution commands (Run current chunk, run above/below chunks, etc.)
+- Automatic evaluation of YAML `params` before running code
 - Rmd render commands (Knit, Knit to PDF/HTML/All)
 - Live preview rmd (as html)
 - Create new draft from a template
@@ -33,6 +34,10 @@ You may need to restart VS Code for `rmarkdown` to be able to detect `pandoc`.
 ## Editing R Markdown documents
 
 ![Kapture 2020-10-28 at 22 25 08](https://user-images.githubusercontent.com/4662568/97449414-99a7b780-196c-11eb-9d2e-2c8eb5804d54.gif)
+
+When an R Markdown document declares `params` in its YAML header, vscode-R
+evaluates them into the R session before running code from the document. A
+custom shortcut to load the parameters is not required.
 
 ## Knitting R Markdown documents
 

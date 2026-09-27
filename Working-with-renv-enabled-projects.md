@@ -1,6 +1,8 @@
 [renv](https://rstudio.github.io/renv/articles/renv.html) is a package that helps manage library paths to help isolate your project’s R dependencies for better reproducibility of the project.
 
-Since `renv` uses a private library per project, vscode-R will not work if required packages (e.g. `languageserver` and `jsonlite`) are not installed into the project library. There are two general workarounds to this problem.
+Since `renv` uses a private library per project, vscode-R features will not work
+if their required R packages are unavailable in the active project library.
+There are two general approaches to this problem.
 
 ### Option 1: Declare explicit vscode-R dependencies
 
@@ -8,9 +10,16 @@ Within each of your `renv` enabled projects, consider adding a simple `scaffoldi
 
 ```r
 library(languageserver)
+library(jgd)            # optional
 library(httpgd)         # optional
 library(vscDebugger)    # optional
 ```
+
+Do not add `library(sess)` to this scaffolding file. vscode-R ships and manages
+the matching `sess` version itself. In a managed terminal it prompts before
+installing or updating `sess` in the active library. When attaching an existing
+external R session, the generated attach script installs or updates the bundled
+version when needed without a separate prompt.
 
 Note that you don't actually have to ever call this `scaffolding.R` file as part of your workflow. But by naming these packages explicitly in a project script, you ensure that `renv` will configure your project dependencies correctly. Moreover, this ensures that they will be added to `renv`'s [global cache](https://rstudio.github.io/renv/articles/package-install.html#cache), which reduces re-installation overhead across your other VS Code + `renv` projects.
 

@@ -35,11 +35,12 @@ Visit the links on the right for more information.
 - Session symbol hover and completion.
 
 - [Data viewer](https://github.com/REditorSupport/vscode-R/wiki/Interactive-viewers#data-viewer):
-  Viewing `data.frame` or `matrix` in a grid or a list structure in a treeview.
+  Viewing data frames, matrices, Arrow tables, and Polars DataFrames in a
+  sortable, filterable grid that loads rows on demand, or lists as JSON.
 
 - [Plot viewer](https://github.com/REditorSupport/vscode-R/wiki/Plot-viewer):
-  PNG file viewer and SVG plot viewer based on
-  [httpgd](https://github.com/nx10/httpgd).
+  Interactive JGD and httpgd backends, plus a responsive standard SVG/PNG
+  viewer.
 
 - [Webpage viewer](https://github.com/REditorSupport/vscode-R/wiki/Interactive-viewers#webpage-viewer):
   Viewing [htmlwidgets](https://www.htmlwidgets.org) such as interactive
@@ -60,6 +61,3 @@ Visit the links on the right for more information.
   via [SSH](https://code.visualstudio.com/docs/remote/ssh),
   [Containers](https://code.visualstudio.com/docs/remote/containers) and
   [WSL](https://code.visualstudio.com/docs/remote/wsl).
-
-- [Live share collaboration](https://github.com/REditorSupport/vscode-R/wiki/Live-share-collaboration):
-  Shared workspace, terminal, and viewer in R pair programming.

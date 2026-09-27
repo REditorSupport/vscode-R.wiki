@@ -1,76 +1,57 @@
-Plot could be displayed in a VS Code editor tab.
+Plots from an attached R session can be displayed in a VS Code editor tab. Use
+`r.plot.backend` to select one of four modes:
 
-## PNG file
+- `auto` (default): use JGD if installed, otherwise httpgd if installed,
+  otherwise the standard viewer
+- `jgd`: use the [JGD](https://github.com/REditorSupport/jgd) graphics device
+- `httpgd`: use the [httpgd](https://github.com/nx10/httpgd) graphics device
+- `standard`: use the built-in responsive plot viewer
 
-When R session watcher is enabled, the default behavior of displaying graphics
-is to replay the plots to a `png` device created over a temporary PNG file.
-Whenever the plot is updated, the PNG file is revealed in VS Code in an image
-viewer.
+Backend changes take effect without reloading VS Code. vscode-R warns and falls
+back when the requested package is unavailable.
 
-<img width="919" alt="png file" src="https://user-images.githubusercontent.com/4662568/122624089-42a84b80-d0d1-11eb-8540-3fb837fdcd15.png">
+JGD is lightweight, has no external R-package dependencies, and is usually
+simpler to install. httpgd has a mature, feature-rich SVG viewer, but a larger
+compiled dependency footprint. If you are unsure which optional backend to
+install, start with JGD.
 
-There are known limitations of PNG plot viewer:
+## Standard viewer
 
-- If the plot contains multiple pages (e.g. `par(mfrow =)` is used), then the
-  last page will overwrite the previous pages.
-- If the code has multiple plot calls, each creating a new plot, then only the
-  last plot will be captured.
-- Some plot code based on `grid` package may not work as the plot updates cannot
-  be captured.
+The standard backend records the current R plot and re-renders it to fit the
+viewer whenever the panel is resized. It uses crisp SVG output when the
+`svglite` R package is installed and falls back to PNG otherwise.
 
-## Native plot window
+Use `r.plot.format` to request `"svglite"` or `"png"`. The
+`r.plot.devArgs` setting supplies additional graphics-device arguments, but the
+responsive viewer manages width and height itself.
 
-If the PNG plot viewer is not working properly, one might want to disable it
-with the following code in `~/.Rprofile`:
+To use R's native graphics window instead, disable the session watcher with
+`r.sessionWatcher`. This also disables the other features that require an
+attached R session.
+
+## JGD viewer
+
+Install the `jgd` R package to use the lightweight JGD backend:
 
 ```r
-options(vsc.plot = FALSE)
+install.packages("jgd")
 ```
 
-Then the plot viewer will fall back to the native plot window. It only takes
-effect on R session startup.
+JGD supports plot history, navigation, zoom, and export. Configure the maximum
+history size with `r.plot.jgd.historyLimit`, and the default export dimensions
+and resolution with `r.plot.jgd.exportWidth`, `r.plot.jgd.exportHeight`, and
+`r.plot.jgd.exportDpi`.
 
-<img width="926" alt="native plot window" src="https://user-images.githubusercontent.com/4662568/122624019-feb54680-d0d0-11eb-944a-3c00b7fdf556.png">
+## httpgd viewer
 
-## SVG in httpgd plot viewer
-
-[httpgd](https://github.com/nx10/httpgd) is an R package to provide a graphics
-device that asynchronously serves SVG graphics via HTTP and WebSockets. Before
-using httpgd, install the package via
+Install `httpgd` to use its SVG-based interactive viewer:
 
 ```r
 install.packages("httpgd")
 ```
 
-vscode-R supports an SVG plot viewer based on httpgd. Enable `r.plot.useHttpgd`
-in VS Code settings.
-
-Then whenever a plot is created, a Plot viewer tab will be revealed where a
-number of httpgd features are natively supported.
+Select it explicitly with `"r.plot.backend": "httpgd"`, or leave the backend
+as `auto`. The viewer supports resizing, themes, plot history, hiding, zooming,
+and export.
 
 <img width="916" alt="plot viewer" src="https://user-images.githubusercontent.com/4662568/122624181-974bc680-d0d1-11eb-99a9-59a34e105ad8.png">
-
-The httpgd plot viewer supports auto-resizing, light/dark theme mode, plot
-history, hiding and zoomming.
-
-## SVG in httpgd webpage
-
-To show the original httpgd viewer in a webpage in VS Code, put the following
-code in `~/.Rprofile`:
-
-```r
-if (interactive() && Sys.getenv("TERM_PROGRAM") == "vscode") {
-  if (requireNamespace("httpgd", quietly = TRUE)) {
-    options(vsc.plot = FALSE)
-    options(device = function(...) {
-      httpgd::hgd(silent = TRUE)
-      .vsc.browser(httpgd::hgd_url(history = FALSE), viewer = "Beside")
-    })
-  }
-}
-```
-
-<img width="915" alt="httpgd webpage" src="https://user-images.githubusercontent.com/4662568/122624135-73888080-d0d1-11eb-93e8-f94935d944cb.png">
-
-The httpgd web page supports live update on resizing, history navigation,
-zooming, save as svg/png/pdf and some other formats.

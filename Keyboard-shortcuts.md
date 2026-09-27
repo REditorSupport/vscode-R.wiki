@@ -74,14 +74,6 @@ If you have used RStudio, you may want to add some of these keyboard shortcuts t
     "when": "editorTextFocus && editorLangId == 'r' || editorTextFocus && editorLangId == 'rmd'"
   },
 
-  // read yaml header parameters into `params` when editing an Rmarkdown file
-  {
-    "key": "ctrl+shift+p",
-    "command": "r.runCommandWithEditorPath",
-    "args": "params <- rmarkdown::yaml_front_matter(\"$$\")$params |> lapply(\\(x) if (is.list(x)) x$value else x)",
-    "when": "editorTextFocus && editorLangId == 'rmd'"
-  },
-
   // RStudio keybinding for R Package development
   {
     "key": "ctrl+shift+b",
@@ -107,12 +99,6 @@ If you have used RStudio, you may want to add some of these keyboard shortcuts t
     "key": "ctrl+shift+l",
     "command": "r.loadAll",
     "when": "resourceLangId == 'r'"
-  },
-  {
-    "key": "ctrl+alt+p",
-    "command": "r.runCommand",
-    "when": "editorTextFocus && editorLangId == 'r'",
-    "args": ".vsc.browser(httpgd::hgd_url(), viewer = \"Beside\")"
   }
 ]
 

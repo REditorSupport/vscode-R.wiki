@@ -6,18 +6,19 @@ revealed and an R terminal will be launched.
 
 By default, the official `R` terminal is launched.
 
+Set `r.consolePath` to use an alternative console. For new configurations, when
+it is unset, vscode-R uses `r.executablePath`, then the system R installation.
+
 <img width="617" alt="R" src="https://user-images.githubusercontent.com/4662568/122424170-156c7800-cfc1-11eb-8e5d-748e63022440.png">
 
-We recommend [radian](https://github.com/randy3k/radian) as a better
-alternative.
-
-<img width="617" alt="radian" src="https://user-images.githubusercontent.com/4662568/122424434-4d73bb00-cfc1-11eb-9141-c0fb6561a068.png">
+For an alternative R console, see [arf](https://github.com/eitsupi/arf).
 
 If the R session watcher is enabled, then it will attach to the R session
 whenever a new R terminal is created. The status of the session watcher is shown
-in the status bar like below:
+in the status bar like below. Managed terminals reconnect automatically after a
+VS Code window reload.
 
-![status](https://github.com/REditorSupport/vscode-R/blob/master/images/RStatusBarItem.png)
+![status](https://github.com/REditorSupport/vscode-R/blob/main/images/RStatusBarItem.png)
 
 ## Sending code to R terminals
 
@@ -41,9 +42,8 @@ the label of each terminal.
 
 <img width="618" alt="R terminals" src="https://user-images.githubusercontent.com/4662568/122424572-67ad9900-cfc1-11eb-9448-9bf9413b06c3.png">
 
-To make the session watcher attach the R session of the current R terminal,
-click the status bar item "R: (not attached)" or "R: #PID" if a session is
-previously attached.
+To activate the session belonging to the current R terminal, click the status
+bar item or run **R: Activate R Session**.
 
 ## Using self-managed R terminals
 
@@ -54,22 +54,13 @@ sessions. On Linux and macOS, both
 [`tmux`](https://github.com/tmux/tmux/wiki) could be used to preserve any number
 of R sessions or any other terminal programs in a customizable layout.
 
-<img width="651" alt="radian in tmux" src="https://user-images.githubusercontent.com/4662568/122424856-9f1c4580-cfc1-11eb-8825-a4ad2b2c9251.png">
+To connect one, run **R: Attach External R Session (Copy command)** in VS Code,
+then paste and run the copied `source(...)` command in the target R session.
+The generated script installs or updates vscode-R's bundled `sess` package if
+needed and attaches the session to the current window.
 
-To make self-managed R sessions behave like those created by "R: Create R
-terminal", the following code should be added to `~/.Rprofile`:
-
-```r
-if (interactive() && Sys.getenv("RSTUDIO") == "") {
-  Sys.setenv(TERM_PROGRAM = "vscode")
-  source(file.path(Sys.getenv(
-    if (.Platform$OS.type == "windows") "USERPROFILE" else "HOME"
-  ), ".vscode-R", "init.R"))
-}
-```
-
-Then starting an R terminal anywhere will request the session watcher to attach
-the R session.
+The old `~/.vscode-R/init.R` startup snippet was removed in v3.0.0. Remove any
+remaining block that sources it from `.Rprofile`.
 
 ## Control console print width and text wrapping
 

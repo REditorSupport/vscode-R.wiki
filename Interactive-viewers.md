@@ -6,19 +6,21 @@ display tabular data, graphics, [htmlwidgets](http://www.htmlwidgets.org/) and
 
 `View()` will open a tab to view the object.
 
-| Object type   | Viewer       |
-| ------------- | ------------ |
-| `data.frame`  | table viewer |
-| `matrix`      | table viewer |
-| `list`        | list viewer  |
-| `environment` | table viewer |
-| others        | text editor  |
-
-And, [`Apache Arrow Table`](https://arrow.apache.org/docs/r/) will be converted to a `data.frame` and then displayed in the table viewer.
+| Object type | Viewer |
+| --- | --- |
+| `data.frame` or `matrix` | paged table viewer |
+| [Apache Arrow](https://arrow.apache.org/docs/r/) table | paged table viewer |
+| Polars DataFrame | paged table viewer |
+| `list` | JSON viewer |
+| others, including environments | R code viewer |
 
 ### Table viewer
 
-The table viewer supports sorting and searching.
+Rows are loaded on demand as you scroll. The table viewer supports sorting,
+column filters, row counts, full-value tooltips, and a column panel for
+searching, showing, hiding, pinning, and reordering columns. Calling `View()` on
+the same object again refreshes the existing tab and preserves its layout when
+the column names, order, and types are unchanged.
 
 <img width="1004" alt="image" src="https://user-images.githubusercontent.com/4662568/126723146-24b81ad9-44a8-402c-9d21-381ae36ed112.png">
 
@@ -30,9 +32,8 @@ The list viewer supports collapsing nodes.
 
 ## Plot viewer
 
-Graphics could be displayed in native X11/XQuartz window, or as a PNG file in VS
-Code window, or in a plot viewer based on
-[httpgd](https://github.com/nx10/httpgd) device. For more details, go to
+The plot viewer supports JGD, httpgd, and a responsive standard SVG/PNG backend.
+For more details, go to
 <https://github.com/REditorSupport/vscode-R/wiki/Plot-viewer>.
 
 <img width="1267" alt="plot-viewer" src="https://user-images.githubusercontent.com/4662568/122425511-1eaa1480-cfc2-11eb-9d60-f7daab13c1f6.png">

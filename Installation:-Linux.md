@@ -4,10 +4,14 @@ Install
 [vscode-R](https://marketplace.visualstudio.com/items?itemName=REditorSupport.r) in VS
 Code by searching `reditorsupport.r` in extension marketplace.
 
+vscode-R 3.0.0 requires VS Code 1.110 or later. The first time a managed R
+terminal starts, accept the prompt to install the bundled `sess` R package.
+
 If your R installation is from [CRAN](http://cran.r-project.org/mirrors.html),
-then the default settings should work out of the box. Otherwise, you may have to
-change `r.rterm.linux` to the path to your R executable, which will be executed
-on command `Create R Terminal`.
+then the default settings should work out of the box. Otherwise, set
+`r.consolePath` to the R console executable used by **R: Create R terminal**.
+Use `r.executablePath` separately if background processes require a different,
+vanilla R executable.
 
 ## languageserver
 
@@ -45,37 +49,6 @@ Pandoc is
 if you have RStudio on your machine. See the official installation guide
 [here](https://pandoc.org/installing.html) if you do not have RStudio.
 
-## radian
-
-[radian](https://github.com/randy3k/radian) is highly recommended as the R
-terminal for interactive use. It requires Python which should be available on
-most Linux distributions out of the box.
-
-To install it globally:
-
-```bash
-pip install -U radian
-```
-
-Or if you don't have root privilege, you may want to install it only for
-yourself:
-
-```bash
-pip install --user radian
-```
-
-You may run `which radian` to see where your `radian` executable is located.
-
-Then the following VS Code settings should be updated to properly use radian as
-the default terminal. If your `radian` is installed only for `user`:
-
-```json
-{
-  "r.bracketedPaste": true,
-  "r.rterm.linux": "/home/user/.local/bin/radian"
-}
-```
-
 ## VSCode-R-Debugger
 
 [VSCode-R-Debugger](https://marketplace.visualstudio.com/items?itemName=RDebugger.r-debugger)
@@ -89,16 +62,23 @@ is a VS Code extension that implements R debugging capabilities. It depends on
 remotes::install_github("ManuelHentschel/vscDebugger")
 ```
 
-## httpgd
+## Plot backends
 
-[httpgd](https://github.com/nx10/httpgd) is an R package to provide a graphics
-device that asynchronously serves SVG graphics via HTTP and WebSockets. It
-enables the plot viewer based on httpgd in VS Code.
+vscode-R supports two optional interactive plot backends:
 
-1. Install `httpgd` from CRAN/r-universe
+- [JGD](https://github.com/REditorSupport/jgd) is lightweight, has no external
+  R-package dependencies, and is usually simpler to install.
+- [httpgd](https://github.com/nx10/httpgd) provides a mature, feature-rich SVG
+  viewer over HTTP and WebSockets, but has a larger compiled dependency
+  footprint.
 
-   ```r
-   install.packages("httpgd", repos = c("https://nx10.r-universe.dev", "https://cran.r-project.org"))
-   ```
+Install either or both:
 
-2. Enable `r.plot.useHttpgd` in VS Code settings.
+```r
+install.packages("jgd")
+install.packages("httpgd", repos = c("https://nx10.r-universe.dev", "https://cran.r-project.org"))
+```
+
+Leave `r.plot.backend` at its default value, `"auto"`, to try JGD first, then
+httpgd, then the standard viewer. You can instead set it explicitly to `"jgd"`
+or `"httpgd"`. See [[Plot viewer|Plot-viewer]] for details.

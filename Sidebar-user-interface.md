@@ -1,5 +1,4 @@
-The sidebar contains a workspace viewer, help pages viewer, and live share
-controller.
+The sidebar contains a workspace viewer and help pages viewer.
 
 <img width="1791" alt="workspace" src="https://user-images.githubusercontent.com/4662568/122624265-f3164f80-d0d1-11eb-8801-9d5fe2ce930f.png">
 
@@ -11,13 +10,9 @@ environment of the attached R session.
 Objects could be viewed (sending `View(obj)` to the terminal) or removed
 (sending `rm(...)` to the terminal).
 
-The following option could be used to show to the second level of nested
-structures so that the list elements or data frame columns could be shown in the
-workspace viewer.
-
-```r
-options(vsc.str.max.level = 2)
-```
+Lists, environments, pairlists, S4 and R6 objects, and data frames can be
+expanded recursively. Large objects load 500 items at a time; select the `...`
+row to load the next group.
 
 <img width="314" alt="workspace viewer" src="https://user-images.githubusercontent.com/4662568/122624302-2b1d9280-d0d2-11eb-9d7b-9e7291748d84.png">
 

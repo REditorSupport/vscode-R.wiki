@@ -15,60 +15,66 @@ and the options for the language server's formatter and linter that are detailed
 - `r.sessionWatcher`: enable R session watcher
 - `r.session.watchGlobalEnvironment`: watch the global environment to provide
   hover, autocompletions, and workspace viewer information
-- `r.session.levelOfObjectDetail`: how much of the object to show on hover,
-  autocompletion, and in the workspace viewer?
-  <details>
-    <summary>Details</summary>
-  Available options:
-
-  - `minimal`: display literal values and object types only
-  - `detailed`: display list content, data frame column values, and example
-    values
-
-  </details>
-
 - `r.session.emulateRStudioAPI`: emulate the RStudio API for addin support and
   other {rstudioapi} calls
 - `r.session.viewers.viewColumn`: which view column should R-related webviews be
   displayed?
-- `r.workspaceViewer.showObjectSize`: show object size when hovering over a
-  workspace viewer item
 - `r.workspaceViewer.clearPrompt`: prompt the user for confirmation when
   clearing the workspace
 
 ## Executable and Terminal Settings
 
-- `r.rterm.windows`: set to R.exe path for Windows
-- `r.rterm.mac`: set to R term's path for Mac OS X
-- `r.rterm.linux`: set to R term's path for Linux
-- `r.rpath.lsp`: set to R.exe path for Language Server Protocol
-- `r.rterm.option`: R command line options (i.e: --vanilla)
+- `r.executablePath`: vanilla R executable used for background processes such
+  as the language server, help server, and package installation. It accepts an
+  absolute or substituted path, or an executable name available on `PATH`.
+- `r.consolePath`: R or an alternative console used for interactive terminals.
+  It accepts the same path forms as `r.executablePath`. For new configurations,
+  if it is unset, vscode-R uses `r.executablePath`, then the system R
+  installation.
+- `r.consoleArgs`: command line arguments passed to the interactive console
 - `r.alwaysUseActiveTerminal`: use active terminal for all commands, rather than
   creating a new R terminal
-- `r.bracketedPaste`: for consoles supporting bracketed paste mode (such as
-  Radian)
-- `r.rtermSendDelay`: delay in milliseconds before sending each line to rterm
+- `r.bracketedPaste`: use bracketed paste mode when supported by the console
+- `r.consoleSendDelay`: delay in milliseconds before sending each line to the
+  console
   (only applies if r.bracketedPaste is false)
+
+For migration from 2.x, the platform-specific `r.rpath.*` and `r.rterm.*`
+settings are deprecated in favor of `r.executablePath` and `r.consolePath`.
+Likewise, use `r.consoleArgs` instead of `r.rterm.option`, and
+`r.consoleSendDelay` instead of `r.rtermSendDelay`.
 
 ## Plot Settings
 
-- `r.plot.useHttpgd`: use the httpgd-based plot viewer instead of the base
-  VSCode-R plot viewer
+- `r.plot.backend`: select `auto`, `standard`, `httpgd`, or `jgd`. The default
+  `auto` tries JGD first, then httpgd, then the standard viewer.
+- `r.plot.format`: select `svglite` or `png` for the standard plot backend
+- `r.plot.devArgs`: supplementary graphics-device arguments for the standard
+  backend. Width and height are managed by the responsive viewer and override
+  values supplied here.
+- `r.plot.jgd.historyLimit`: maximum number of plots kept in JGD history
+- `r.plot.jgd.exportWidth`, `r.plot.jgd.exportHeight`, and
+  `r.plot.jgd.exportDpi`: default JGD export dimensions and resolution
 - `r.plot.defaults.colorTheme`: which color theme to use when launching the plot
-  viewer
+  httpgd viewer
 - `r.plot.defaults.plotPreviewLayout`: how to display plot previews if more than
-  one row required
+  one row is required in the httpgd viewer
 - `r.plot.defaults.fullWindowMode`: whether to use full window mode when
-  launching the plot viewer
+  launching the httpgd viewer
 - `r.plot.timing.resizeInterval`: interval in ms to wait between plot resizes
 - `r.plot.timing.refreshInterval`: interval in ms to wait between plot refreshs
 - `r.plot.customStyleOverwrites`: path to a custom CSS file to be used when
   r.plot.defaults.colorTheme is 'vscode'. Replaces the default CSS overwrites!
 
+`r.plot.useHttpgd` is deprecated. For compatibility, setting it to `true`
+selects httpgd while `r.plot.backend` remains `auto`. Setting it to `false` no
+longer forces the standard viewer: if that was your 2.x configuration, set
+`r.plot.backend` to `"standard"` explicitly.
+
 ## Data viewer Settings
 
-- `r.session.data.rowLimit`: The maximum number of rows to be displayed in the data viewer.
-  `0` means no limit.
+- `r.session.data.pageSize`: the number of rows requested per page in the data
+  viewer. `0` disables pagination.
 
 ## R Markdown Settings
 
@@ -132,28 +138,17 @@ and the options for the language server's formatter and linter that are detailed
 - `r.rmarkdown.preview.autoRefresh`: Enable automatic refresh of R Markdown
   preview on file update.
 
-## Live Share Settings
-
-- `r.liveShare.timeout`: time in milliseconds before aborting attempt to connect
-  to Live Share API
-- `r.liveShare.defaults.commandForward`: default boolean value for guest command
-  forwarding.
-- `r.liveShare.defaults.shareWorkspace`: default boolean value for sharing the R
-  workspace with guests
-- `r.liveShare.defaults.shareBrowser`: default boolean value for automatically
-  sharing R browser ports with guests
-
 ## Language server settings
 
 The following settings could be set up to deviate from the default behavior:
 
 - `r.lsp.enabled`: Enable the R language server (default).
-- `r.rpath.windows`, `r.rpath.mac`, `r.rpath.linux`: Path to R binary for
-  launching the R Language Server package (see below). Examples: `/usr/bin/R`
+- `r.executablePath`: Path to the vanilla R binary used to launch the R Language
+  Server and other background processes. Examples: `/usr/bin/R`
   (Linux/macOS), `C:\\Program Files\\R\\R-4.1.0\\bin\\x64\\R.exe` (Windows). If
-  the settings are left blank (default), then the R path will be detected from
+  the setting is left blank (default), then the R path will be detected from
   the `PATH` environment variable and Windows registry. It should be _vanilla_ R
-  rather than radian console.
+  rather than an alternative console.
 - `r.lsp.args`: The command line arguments to use when launching R Language
   Server. Example: `--vanilla` to disable loading startup scripts such as
   `.Rprofile` and `Rprofile.site`.
