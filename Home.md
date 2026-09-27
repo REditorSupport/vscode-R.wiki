@@ -3,8 +3,8 @@ vscode-R is the R Extension for
 focused on providing language service based on static code analysis and user
 interactivity between VS Code and R sessions.
 
-Visit the links on the right for more information. Or, get started by choosing
-the right link for your operating system:
+Visit the links on the right for more information. Or, dive in straight away
+by choosing the installation instructions for your operating system:
 
 - [Windows](https://github.com/REditorSupport/vscode-R/wiki/Installation:-Windows)
 - [MacOS](https://github.com/REditorSupport/vscode-R/wiki/Installation:-macOS)
