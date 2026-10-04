@@ -13,6 +13,7 @@
 - Features
   - [[R Language Service]]
   - [[Interacting with R terminals]]
+  - [[R Interactive]] (experimental, PR #1805)
   - [[Interactive viewers]]
   - [[Sidebar user interface]]
   - [[Plot viewer]]

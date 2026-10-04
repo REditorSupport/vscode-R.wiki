@@ -24,6 +24,10 @@ your operating system:
   Sending code to terminals, running multiple terminals, working with remote
   servers.
 
+- [R Interactive](https://github.com/REditorSupport/vscode-R/wiki/R-Interactive)
+  (experimental, [PR #1805](https://github.com/REditorSupport/vscode-R/pull/1805)):
+  Persistent R sessions with native Interactive windows and rich output.
+
 - [Package development](https://github.com/REditorSupport/vscode-R/wiki/Package-development):
   Build, test, install, load all and other commands from devtools.
 
