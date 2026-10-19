@@ -27,31 +27,29 @@ linters: list()
 
 #### Deviate from [default linters](https://lintr.r-lib.org/reference/default_linters.html):
 
-Adjust the number of characters in each line for `line_length_linter` and disable `commented_code_linter`.
+Here's an example of a simple `~/.lintr` override, where we turn off the `<-` assignment linter (i.e., `=` is fine) and adjust the number of characters in each line.
 
 ```
 linters: linters_with_defaults(
-    line_length_linter(120), 
-    commented_code_linter = NULL
+   assignment_linter = NULL,
+   line_length_linter(120)
   )
 ```
 
 (Note: the leading space in front of the final parenthesis is deliberate, since it is required for the DCF format.)
 
-A more aggressive example, turning off the `<-` assignment linter (i.e., `=` is fine) among other things. Background [here](https://github.com/REditorSupport/vscode-R/issues/1400).
+Here's a more aggressive example, where we override multiple defaults. Background [here](https://github.com/REditorSupport/vscode-R/issues/1400).
 
 ```
 linters: linters_with_defaults(
-   line_length_linter    = NULL, # note: vscode-R default is 120
-   cyclocomp_linter      = NULL, # same as vscode-R
-   object_name_linter    = NULL, # same as vscode-R
-   object_usage_linter   = NULL, # same as vscode-R
-   commented_code_linter = NULL,
-   assignment_linter     = NULL,
-   quotes_linter         = NULL,
-   semicolon_linter      = NULL,
-   seq_linter            = NULL,
-   indentation_linter    = NULL
+   assignment_linter     = NULL, # allow `=` for assignment
+   commented_code_linter = NULL, # allow commented-out code
+   line_length_linter    = NULL, # lintr default is 80 chars
+   object_name_linter    = NULL, # allow any naming style (e.g., camelCase)
+   object_usage_linter   = NULL, # skip checks for undefined/unused variables
+   quotes_linter         = NULL, # allow single quotes
+   semicolon_linter      = NULL, # allow semicolons
+   whitespace_linter     = NULL  # allow tabs for indentation
   )
 ```
 
