@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 ## Install
 
 1. Install yarn and Node.js

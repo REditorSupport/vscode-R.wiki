@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 [renv](https://rstudio.github.io/renv/articles/renv.html) is a package that helps manage library paths to help isolate your project’s R dependencies for better reproducibility of the project.
 
 Since `renv` uses a private library per project, vscode-R features will not work

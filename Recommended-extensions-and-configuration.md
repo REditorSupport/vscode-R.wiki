@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 In addition to the setup detailed in the
 [Getting Started](https://github.com/REditorSupport/vscode-R/wiki/Getting-Started)
 page, or the configuration available in the

@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 With R session watcher enabled, multiple types of viewers are supported to
 display tabular data, graphics, [htmlwidgets](http://www.htmlwidgets.org/) and
 [shiny](shiny.rstudio.com/) apps.

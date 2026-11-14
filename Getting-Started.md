@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 For many R users, [RStudio](https://github.com/rstudio/rstudio) has long been a
 great integrated development environment for data analysis and visualization. It
 provides a rich set of features that make it unprecedentedly easy to perform a

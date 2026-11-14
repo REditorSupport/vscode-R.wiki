@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 The VSCode-R extension is compatible with a subset of RStudio Addins via an
 `{rstudioapi}` emulation layer. Nearly all of the document inspection and
 manipulation API is supported, although with some notable concessions:

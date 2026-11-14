@@ -1,3 +1,5 @@
+**[Documentation site](https://reditorsupport.github.io/vscode-R/)** (this wiki is no longer maintained)
+
 - [[Getting Started]]
 - Installation
   - [Windows](https://github.com/REditorSupport/vscode-R/wiki/Installation:-Windows)

@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 Package development is supported by vscode-R,
 [R language server](https://github.com/REditorSupport/languageserver), and
 [R debugger](https://github.com/ManuelHentschel/VSCode-R-Debugger).

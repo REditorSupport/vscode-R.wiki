@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 R session watcher connects vscode-R to a live R session and powers the
 workspace and data viewers, session-aware hover and completion, plots, help,
 web viewers, and RStudio API emulation.

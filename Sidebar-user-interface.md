@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 The sidebar contains a workspace viewer and help pages viewer.
 
 <img width="1791" alt="workspace" src="https://user-images.githubusercontent.com/4662568/122624265-f3164f80-d0d1-11eb-8801-9d5fe2ce930f.png">

@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 To learn how to edit your keybindings, see [Keyboard shortcuts for Visual Studio Code](https://code.visualstudio.com/docs/configure/keybindings).
 
 The easiest way to edit your keybindings is to open the Keyboard Shortcuts editor with `ctrl+k ctrl+s` (or `⌘K ⌘S` on macOS) and then click the icon in the top right corner to open and edit the `keybindings.json` file directly.

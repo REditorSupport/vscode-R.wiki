@@ -1,3 +1,7 @@
+> [!IMPORTANT]
+> The vscode-R documentation has moved to <https://reditorsupport.github.io/vscode-R/>.
+> This wiki is no longer maintained. Please use the documentation site instead.
+
 [vscode-R](https://github.com/REditorSupport/vscode-R) is the R Extension for
 [Visual Studio Code](https://code.visualstudio.com/). The extension is mainly
 focused on providing language service based on static code analysis and user
